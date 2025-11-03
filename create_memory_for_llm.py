@@ -1,7 +1,7 @@
 from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
-from langchain.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 import os
 
 # Step 0: optional – set Hugging Face API token if needed
@@ -13,8 +13,7 @@ def load_pdf_files(data_path):
     loader = DirectoryLoader(
         data_path,
         glob="*.pdf",
-        loader_cls=PyPDFLoader
-    )
+        loader_cls=PyPDFLoader    )
     documents = loader.load()
     return documents
 
@@ -24,8 +23,8 @@ print("Length of PDF pages:", len(documents))
 # Step 2: Split documents into chunks
 def create_chunks(documents):
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=500,
-        chunk_overlap=50
+        chunk_size=1000,  
+        chunk_overlap=100
     )
     text_chunks = text_splitter.split_documents(documents)
     return text_chunks
